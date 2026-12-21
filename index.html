@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daymark — Your Personal Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="welcome" class="welcome">
+    <div class="intro-orbit orbit-one"></div>
+    <div class="intro-orbit orbit-two"></div>
+
+    <div class="welcome-content">
+      <p class="intro-kicker">A LITTLE MORE BALANCE, EVERY DAY</p>
+      <div class="intro-wordmark">DAY<span>MARK</span></div>
+      <p id="intro-line" class="intro-line">Make room for what matters.</p>
+      <div class="intro-progress"><span></span></div>
+      <button id="skip-intro" class="skip-button" type="button">Skip intro →</button>
+    </div>
+  </section>
+
+  <main id="app" class="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" id="home-link">
+        <span class="brand-icon">D</span>
+        <span>DAY<span class="brand-light">MARK</span></span>
+      </a>
+
+      <button id="menu-button" class="menu-button" type="button"
+        aria-label="Open navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="menu" class="menu" hidden>
+        <button type="button" data-page="home">⌂ &nbsp; Home</button>
+        <button type="button" data-page="academics">▤ &nbsp; Academics</button>
+        <button type="button" data-page="workout">◈ &nbsp; Workout</button>
+        <button type="button" data-page="food">◉ &nbsp; Food</button>
+      </nav>
+    </header>
+
+    <section id="home-page" class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">YOUR SPACE TO RESET AND GROW</p>
+          <h1>Make today<br><span>count.</span></h1>
+          <p class="hero-copy">A little progress in every part of your day.</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="home-cards">
+        <button class="home-card" type="button" data-page="academics">
+          <span class="card-icon">▤</span>
+          <span class="card-title">Academics</span>
+          <span id="academic-summary" class="card-summary">Plan your study tasks</span>
+          <span class="card-arrow">↗</span>
+        </button>
+        <button class="home-card" type="button" data-page="workout">
+          <span class="card-icon">◈</span>
+          <span class="card-title">Workout</span>
+          <span id="workout-summary" class="card-summary">Build your session</span>
+          <span class="card-arrow">↗</span>
+        </button>
+        <button class="home-card" type="button" data-page="food">
+          <span class="card-icon">◉</span>
+          <span class="card-title">Food</span>
+          <span id="food-summary" class="card-summary">Keep a meal log</span>
+          <span class="card-arrow">↗</span>
+        </button>
+      </section>
+
+      <section class="calendar-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR SHARED PROGRESS</p>
+            <h2>Activity calendar</h2>
+          </div>
+          <div class="month-controls">
+            <button id="prev-month" class="month-button" type="button" aria-label="Previous month">←</button>
+            <strong id="month-label"></strong>
+            <button id="next-month" class="month-button" type="button" aria-label="Next month">→</button>
+          </div>
+        </div>
+
+        <div class="calendar-layout">
+          <div>
+            <div class="calendar-weekdays">
+              <span>MON</span><span>TUE</span><span>WED</span><span>THU</span>
+              <span>FRI</span><span>SAT</span><span>SUN</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+
+          <aside class="day-detail">
+            <p class="eyebrow">SELECTED DAY</p>
+            <h3 id="selected-date-label"></h3>
+            <p id="day-summary" class="day-summary">No activity recorded for this day yet.</p>
+            <ul id="day-activity" class="day-activity"></ul>
+            <div class="calendar-legend">
+              <span><i class="dot academic-dot"></i> Academics</span>
+              <span><i class="dot workout-dot"></i> Workout</span>
+              <span><i class="dot food-dot"></i> Food</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section id="academics-page" class="page" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">FOCUS ON YOUR GOALS</p>
+        <h1>Academic <span>planner.</span></h1>
+        <p class="hero-copy">Keep assignments and study tasks in one place.</p>
+      </div>
+      <section class="content-panel">
+        <h2>Study tasks</h2>
+        <form id="academic-form" class="entry-form">
+          <label class="field wide-field">
+            <span>TASK</span>
+            <input id="academic-input" type="text" placeholder="e.g. Review biology notes" required>
+          </label>
+          <label class="field">
+            <span>SUBJECT</span>
+            <input id="subject-input" type="text" placeholder="e.g. Biology">
+          </label>
+          <button class="add-button" type="submit">＋ Add task</button>
+        </form>
+        <ul id="academic-list" class="entry-list"></ul>
+        <p id="academic-empty" class="empty-message">Your academic tasks will appear here.</p>
+      </section>
+    </section>
+
+    <section id="workout-page" class="page" hidden>
+      <div class="page-heading workout-heading">
+        <p class="eyebrow">SHOW UP. GET STRONGER.</p>
+        <h1>Your workout,<br><span>your progress.</span></h1>
+        <p class="hero-copy">Build a session one rep at a time.</p>
+      </div>
+
+      <section class="stats">
+        <article class="stat-card">
+          <span class="stat-label">EXERCISES</span>
+          <strong id="exercise-count">0</strong>
+          <span class="stat-note">in your plan</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">COMPLETED</span>
+          <strong id="completed-count">0</strong>
+          <span class="stat-note">keep it moving</span>
+        </article>
+        <article class="stat-card accent-card">
+          <span class="stat-label">SESSION VOLUME</span>
+          <strong id="volume-count">0 kg</strong>
+          <span class="stat-note">completed sets × reps × kg</span>
+        </article>
+      </section>
+
+      <section class="content-panel">
+        <div class="section-heading">
+          <h2>Workout list</h2>
+          <div class="filters">
+            <button class="filter active" data-filter="all" type="button">All</button>
+            <button class="filter" data-filter="active" type="button">To do</button>
+            <button class="filter" data-filter="done" type="button">Done</button>
+          </div>
+        </div>
+
+        <form id="workout-form" class="entry-form workout-form">
+          <label class="field wide-field">
+            <span>EXERCISE</span>
+            <input id="exercise-input" type="text" placeholder="e.g. Barbell squat" required>
+          </label>
+          <label class="field">
+            <span>SETS</span>
+            <input id="sets-input" type="number" min="1" value="3" required>
+          </label>
+          <label class="field">
+            <span>REPS</span>
+            <input id="reps-input" type="number" min="1" value="10" required>
+          </label>
+          <label class="field">
+            <span>WEIGHT (KG)</span>
+            <input id="weight-input" type="number" min="0" step="0.5" value="20" required>
+          </label>
+          <button class="add-button" type="submit">＋ Add exercise</button>
+        </form>
+
+        <ul id="workout-list" class="entry-list"></ul>
+        <p id="workout-empty" class="empty-message">Add your first exercise above.</p>
+        <div class="progress-area">
+          <div class="progress-copy">
+            <span>SESSION PROGRESS</span>
+            <strong id="progress-text">0% complete</strong>
+          </div>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="food-page" class="page" hidden>
+      <div class="page-heading">
+        <p class="eyebrow">FUEL YOUR DAY</p>
+        <h1>Food <span>journal.</span></h1>
+        <p class="hero-copy">Keep a simple log of what you’ve eaten.</p>
+      </div>
+      <section class="content-panel">
+        <h2>Meal log</h2>
+        <form id="food-form" class="entry-form">
+          <label class="field wide-field">
+            <span>MEAL OR FOOD</span>
+            <input id="food-input" type="text" placeholder="e.g. Oatmeal and fruit" required>
+          </label>
+          <label class="field">
+            <span>MEAL TYPE</span>
+            <select id="meal-type">
+              <option>Breakfast</option>
+              <option>Lunch</option>
+              <option>Dinner</option>
+              <option>Snack</option>
+            </select>
+          </label>
+          <button class="add-button" type="submit">＋ Log meal</button>
+        </form>
+        <ul id="food-list" class="entry-list"></ul>
+        <p id="food-empty" class="empty-message">Your meal entries will appear here.</p>
+      </section>
+    </section>
+
+    <footer>SMALL STEPS. STEADY PROGRESS.</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
